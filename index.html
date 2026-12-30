@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Free AI Search &amp; Crawler Readiness Checker | AXIS</title>
+<meta name="description" content="Check the raw HTML of your website for AI search and crawler readiness. Audit up to 20 pages, inspect robots.txt and sitemaps, and download fixes. Everything runs in your browser.">
+<link rel="canonical" href="https://lastmanupinc-hub.github.io/axis-ai-search-checker/">
+<meta property="og:title" content="Free AI Search &amp; Crawler Readiness Checker">
+<meta property="og:description" content="See what crawlers can read in your HTML without running JavaScript.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lastmanupinc-hub.github.io/axis-ai-search-checker/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"AXIS AI Search Readiness Checker","url":"https://lastmanupinc-hub.github.io/axis-ai-search-checker/","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<link rel="stylesheet" href="style.css">
+<script src="checker.js" defer></script>
+<script src="app.js" defer></script>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap nav"><a class="brand" href="./">AXIS <span>Readiness</span></a><nav aria-label="Main"><a href="#checker">Checker</a><a href="#generators">File generators</a><a href="bundle/">Products &amp; support</a></nav></div></header>
+<main id="main" class="wrap">
+<section class="hero"><p class="eyebrow">Free browser-based tool</p><h1>See your website the way AI crawlers do.</h1><p class="lead">Some AI crawlers read your HTML without running JavaScript. Check your page source, find missing content and metadata, and create the files that help crawlers understand your site.</p><p class="privacy">No sign-up. Your files stay in your browser.</p></section>
+
+<section id="checker" aria-labelledby="check-title">
+<div class="panel">
+<h2 id="check-title">Check a page</h2>
+<p class="hint">Open your page and use <strong>View Page Source</strong>, then copy everything here. The Elements panel in developer tools may show content added later by JavaScript.</p>
+<div class="row"><label class="grow">Upload HTML files <span class="muted">(up to 20, 5 MB each)</span><input id="html-files" type="file" accept=".html,.htm,text/html" multiple></label></div>
+<p id="file-state" class="hint" hidden><span id="file-list"></span> <button type="button" class="link" id="clear-files">Clear uploaded files</button></p>
+<div id="paste-wrap"><label for="html">Or paste raw HTML</label><textarea id="html" rows="8" spellcheck="false" placeholder="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;..."></textarea>
+<label for="page-url">Page URL <span class="muted">(optional; otherwise the canonical URL is used)</span></label><input id="page-url" type="url" placeholder="https://example.com/page"></div>
+<details id="extras"><summary>Add robots.txt, sitemap.xml, or response headers</summary><p class="hint">These optional files are applied to every page in this check. Use files from the same site. Headers are applied to every uploaded page, so use them for a single page unless the headers are identical.</p>
+<div class="grid2">
+<div><label for="robots">robots.txt</label><input type="file" id="robots-file" accept=".txt,text/plain" aria-label="Upload robots.txt"><textarea id="robots" rows="6" spellcheck="false" placeholder="User-agent: *&#10;Allow: /"></textarea></div>
+<div><label for="sitemap">sitemap.xml</label><input type="file" id="sitemap-file" accept=".xml,text/xml,application/xml" aria-label="Upload sitemap.xml"><textarea id="sitemap" rows="6" spellcheck="false" placeholder="&lt;?xml version=&quot;1.0&quot;?&gt;&lt;urlset ...&gt;"></textarea></div>
+</div>
+<label for="headers">X-Robots-Tag response headers <span class="muted">(optional)</span></label><textarea id="headers" rows="2" spellcheck="false" placeholder="X-Robots-Tag: noindex"></textarea>
+</details>
+<div class="actions"><button type="button" id="run" class="button primary">Check readiness</button><button type="button" id="sample-good" class="button">Load a prepared example</button><button type="button" id="sample-empty" class="button">Load an empty app example</button><button type="button" id="reset" class="link">Reset</button></div>
+<p id="error" class="error" role="alert"></p>
+</div>
+<p id="status" class="sr-only" role="status" aria-live="polite"></p>
+<div id="results" hidden>
+<div class="panel summary"><div class="grade" id="grade" aria-hidden="true"></div><div class="grow"><h2 id="result-title" tabindex="-1">Results</h2><p id="result-summary"></p></div><div class="actions"><button type="button" class="button" id="download-md">Download Markdown</button><button type="button" class="button" id="download-json">Download JSON</button></div></div>
+<div id="report"></div>
+</div>
+</section>
+
+<section id="generators" aria-labelledby="gen-title">
+<h2 id="gen-title">Create crawler files</h2>
+<p class="intro">Generate a file here, review it, and publish it with your website. These files are only guidance to crawlers and don't replace authentication for private content.</p>
+<div class="grid3">
+<div class="panel"><h3>robots.txt</h3>
+<label for="gen-site">Site URL</label><input id="gen-site" type="url" placeholder="https://example.com/">
+<label for="gen-policy">AI crawler policy</label><select id="gen-policy"><option value="all">Allow search and training</option><option value="search" selected>Allow AI search; block AI training</option><option value="block">Block listed AI search and training crawlers</option></select>
+<label for="gen-exclude">Excluded paths <span class="muted">(one per line)</span></label><textarea id="gen-exclude" rows="3" placeholder="/admin/&#10;/api/"></textarea>
+<button type="button" class="button primary" id="make-robots">Generate robots.txt</button>
+</div>
+<div class="panel"><h3>XML sitemap</h3><label for="gen-urls">Public page URLs <span class="muted">(one per line)</span></label><textarea id="gen-urls" rows="8" placeholder="https://example.com/&#10;https://example.com/about"></textarea><button type="button" class="button primary" id="make-sitemap">Generate sitemap</button></div>
+<div class="panel"><h3>Page metadata</h3><label for="gen-title-input">Title</label><input id="gen-title-input" type="text"><label for="gen-desc">Description</label><textarea id="gen-desc" rows="3"></textarea><label for="gen-canonical">Canonical URL</label><input id="gen-canonical" type="url" placeholder="https://example.com/"><button type="button" class="button primary" id="make-meta">Generate metadata</button></div>
+</div>
+<p id="gen-error" class="error" role="alert"></p>
+<div id="generated" class="panel" hidden><h3 id="generated-title" tabindex="-1"></h3><label class="sr-only" for="generated-text">Generated content</label><textarea id="generated-text" rows="12" readonly spellcheck="false"></textarea><div class="actions"><button type="button" id="copy" class="button">Copy</button><button type="button" id="save" class="button primary">Download</button><span id="copy-status" role="status"></span></div></div>
+</section>
+
+<section id="next" class="promo" aria-labelledby="next-title"><div><p class="eyebrow">Go further with AXIS Iliad</p><h2 id="next-title">Make your whole codebase easier for AI to read.</h2><p>AXIS Iliad turns a codebase into agent-ready files, including AGENTS.md, MCP configurations and SEO rules. Start with its free plan or compare paid plans, with payments processed by PAI'D.</p></div><div class="actions"><a class="button primary" href="https://iliad.trustfabric.ai/pricing">Compare Iliad plans</a><a class="button" href="https://paid.trustfabric.ai/pricing">See PAI'D checkout</a></div></section>
+
+<section class="explain"><h2>How this checker works</h2>
+<p>The checker reads the HTML you provide without executing any scripts in it. It counts visible-looking body text, checks titles and descriptions, verifies structured data, and looks for indexing restrictions. If you add robots.txt, it also shows whether individual search and AI crawlers may access the page. If you add a sitemap, it checks the XML and its URLs.</p>
+<p>HTTP response headers, server response times, and content rendered later by JavaScript aren't available from pasted HTML alone. You can paste X-Robots-Tag headers manually. A high grade means the supplied source passes these checks; it doesn't guarantee that a search engine or AI assistant will index or cite your page.</p>
+<p>Adapted from the free <a href="https://github.com/lastmanupinc-hub/axis-seo">axis-seo</a> crawler audit and Jonathan Arvay's crawler-visibility tools. Use the developer tools if you need to run the same kind of checks automatically during a build.</p></section>
+</main>
+<footer><div class="wrap"><p>Built by Jonathan Arvay. Find this tool useful? Support continued development with a <a href="https://github.com/sponsors/lastmanupinc-hub?frequency=recurring">monthly sponsorship</a> or a <a href="https://github.com/sponsors/lastmanupinc-hub?frequency=one-time">one-time sponsorship</a> on GitHub Sponsors.</p><p><a href="bundle/">Browse all products</a> · <a href="https://github.com/lastmanupinc-hub/axis-ai-search-checker">Source on GitHub</a></p></div></footer>
+</body></html>
